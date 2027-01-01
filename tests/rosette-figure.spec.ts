@@ -1,4 +1,4 @@
-import { test, expect, type Locator, type Page } from '@playwright/test';
+import { test, expect, type Browser, type Locator, type Page } from '@playwright/test';
 import { moonAngle } from '../src/lib/rosette/orbit';
 import { moonDistance, project } from '../src/lib/rosette/radial';
 import { HITS } from '../src/lib/rosette/rings';
@@ -281,32 +281,70 @@ test('the controls can be seen in forced colors', async ({ page, browserName }) 
   }
 });
 
-test('upward swipe on a phone', async ({ browser, browserName }) => {
-  test.skip(browserName !== 'chromium', 'Only Chromium lets a test make a real touch gesture.');
+/** A page on a phone, and a finger that swipes on it from the point given. Only Chromium lets a test do that. */
+async function phone(browser: Browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
+  const touch = await context.newCDPSession(page);
+  const swipe = (x: number, y: number, xDistance: number, yDistance: number) => touch.send('Input.synthesizeScrollGesture', {
+    x, y, xDistance, yDistance, gestureSourceType: 'touch', speed: 600,
+  });
+  return { context, page, swipe };
+}
+const scrolled = (page: Page) => page.evaluate(() => scrollY);
+
+test('sideways swipe on a phone', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Only Chromium lets a test make a real touch gesture.');
+  const { context, page, swipe } = await phone(browser);
   await open(page);
   const { x, y, width, height } = await box(canvas(page));
-  const touch = await context.newCDPSession(page);
-  const swipe = (xDistance: number, yDistance: number) => touch.send('Input.synthesizeScrollGesture', {
-    x: x + width / 2, y: y + height / 2, xDistance, yDistance, gestureSourceType: 'touch', speed: 600,
-  });
-
-  const start = await page.evaluate(() => scrollY);
-
-  // Sideways first, to show that touch reaches the picture.
-  await swipe(width * 0.3, 0);
+  const start = await scrolled(page);
+  await swipe(x + width / 2, y + height / 2, width * 0.3, 0);
   await expect.poll(async () => Number(await figure(page).getAttribute('data-viewpoint'))).toBeLessThan(0.7);
-  expect(await page.evaluate(() => scrollY)).toBe(start);
-  await slider(page).fill('0');
-  await viewpoint(page, '1.00');
+  expect(await scrolled(page)).toBe(start);
+  await context.close();
+});
 
+test('upward swipe on a phone', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Only Chromium lets a test make a real touch gesture.');
+  const { context, page, swipe } = await phone(browser);
+
+  // Chromium 151 on the Linux of CI passes touches on but never scrolls by them, not even an empty page.
+  await page.setContent('<!doctype html><meta name="viewport" content="width=device-width"><body style="height: 5000px">');
+  await swipe(195, 420, 30, -250);
+  await page.waitForTimeout(300);
+  test.skip(await scrolled(page) === 0, 'This browser does not scroll an empty page by touch.');
+
+  await open(page);
+  const { x, y, width, height } = await box(canvas(page));
+  const start = await scrolled(page);
   // A thumb never moves quite straight up.
-  await swipe(30, -250);
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(start + 150);
+  await swipe(x + width / 2, y + height / 2, 30, -250);
+  await expect.poll(() => scrolled(page)).toBeGreaterThan(start + 150);
   await expect(slider(page)).toHaveValue('0');
   await viewpoint(page, '1.00');
   await context.close();
+});
+
+test('a touch that turns into a scroll puts the picture back', async ({ page }) => {
+  await open(page);
+  await canvas(page).scrollIntoViewIfNeeded();
+  const { x, y, width, height } = await box(canvas(page));
+  await page.evaluate(() => addEventListener('pointerdown', event => { document.body.dataset.pointer = String(event.pointerId); }, true));
+  await page.mouse.move(x + width * 0.2, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + width * 0.5, y + height / 2);
+  await expect(slider(page)).toHaveValue('0.5');
+
+  // What a browser sends when it takes the touch for itself.
+  const pointerId = Number(await page.locator('body').getAttribute('data-pointer'));
+  await canvas(page).dispatchEvent('pointercancel', { pointerId, isPrimary: true, bubbles: true });
+  await expect(slider(page)).toHaveValue('0');
+  await viewpoint(page, '1.00');
+  await page.mouse.move(x + width * 0.8, y + height / 2);
+  await page.waitForTimeout(200);
+  await expect(slider(page)).toHaveValue('0');
+  await page.mouse.up();
 });
 
 test('keyboard only', async ({ page, browserName }) => {
