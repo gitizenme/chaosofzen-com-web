@@ -154,11 +154,12 @@ test('the footer carries the year of the build', async ({ page }) => {
 // holds a place its author has yet to fill. That is its job, not a defect.
 test('no post holds an unfinished marker', async ({ page }) => {
   const unfinished: string[] = [];
-  for (const path of await posts(page)) {
+  for (const path of ['/blog', ...await posts(page)]) {
     await page.goto(path);
     const text = await page.locator('main').innerText();
+    const meta = await page.locator('head title, head meta').evaluateAll(all => all.map(el => el.getAttribute('content') ?? el.textContent ?? ''));
     const alts = await page.locator('main img').evaluateAll(all => all.map(img => img.getAttribute('alt') ?? ''));
-    for (const found of [text, ...alts].join('\n').match(/\[open\b.*|\b(?:TODO|TBD|FIXME)\b.*|\b[A-Z]+_ALT\b/gi) ?? []) {
+    for (const found of [text, ...meta, ...alts].join('\n').match(/\[open\b.*|\b(?:TODO|TBD|FIXME)\b.*|\b[A-Z]+_ALT\b/gi) ?? []) {
       unfinished.push(`${path}: ${found}`);
     }
   }

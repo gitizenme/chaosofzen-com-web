@@ -26,7 +26,7 @@ const still = (page: Page) => page.getByRole('img', { name: /^Ten bodies seen fr
 const slider = (page: Page) => page.getByRole('slider', { name: 'Viewpoint, from Earth to the Sun' });
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
-/** The figure comes to life only when it is on screen, and the post has text above it. */
+/** The figure draws only while it is on screen, and the post has text above it. */
 const reachFigure = (page: Page) => figure(page).evaluate(f => f.scrollIntoView({ block: 'center', behavior: 'instant' }));
 
 async function open(page: Page) {
@@ -161,6 +161,9 @@ test('sideways drag', async ({ page }) => {
   await page.mouse.down();
   await page.mouse.move(startX + width * 0.3, startY, { steps: 5 });
   await viewpoint(page, '0.50');
+  // Below the picture, where only a captured pointer still reaches it.
+  await page.mouse.move(startX + width * 0.45, y + height + 30, { steps: 5 });
+  await viewpoint(page, '0.25');
   await page.mouse.move(startX + width * 0.6, startY, { steps: 5 });
   await viewpoint(page, '0.00');
   await expect(slider(page)).toHaveValue('1');
@@ -621,6 +624,8 @@ test('the controls already say the right thing in the page as it was built', asy
 // Firefox puts a slider back where it was when a page is loaded again. The picture would not follow it.
 test('a reload starts again with the slider and the picture together', async ({ page }) => {
   await open(page);
+  // Only Firefox needs this, and CI has no Firefox, so the cure is checked as well as the effect.
+  await expect(slider(page)).toHaveAttribute('autocomplete', 'off');
   await slider(page).fill('1');
   await viewpoint(page, '0.00');
   await page.reload();

@@ -13,12 +13,12 @@ export function startFigure(root: HTMLElement): void {
     return found;
   };
   const still = part('still'), stage = part('stage'), canvas = part<HTMLCanvasElement>('canvas');
-  const controls = part('controls'), says = part('caption'), slider = part<HTMLInputElement>('slider');
+  const controls = part('controls'), note = part('note'), says = part('caption'), slider = part<HTMLInputElement>('slider');
   const nextButton = part('next'), allButton = part('all');
 
   const created = createRenderer(canvas, { still: matchMedia('(prefers-reduced-motion: reduce)').matches });
   if (!created) {
-    controls.hidden = true;
+    controls.hidden = note.hidden = true;
     return;
   }
   const renderer = created;
@@ -80,7 +80,7 @@ export function startFigure(root: HTMLElement): void {
   look(0);
   still.hidden = true;
   stage.hidden = false;
-  delete controls.dataset.waiting;
+  for (const waiting of [controls, note]) delete waiting.dataset.waiting;
 
   let onScreen = false;
   const update = () => renderer.run(onScreen && !document.hidden);
