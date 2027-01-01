@@ -4,8 +4,16 @@ import { Font } from 'astro:assets';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title: string; description: string; ogImage?: string; wide?: boolean; }
-const { title, description, ogImage = '/og/default.png', wide = false } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  /** What the picture at `ogImage` shows. */
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  wide?: boolean;
+}
+const { title, description, ogImage = '/og/default.png', ogImageAlt, ogType = 'website', wide = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://chaosofzen.com');
 ---
 <html lang="en">
@@ -26,7 +34,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://chaosofzen.
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, canonical).href} />
-    <meta property="og:type" content="website" />
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:type" content={ogType} />
     <meta name="twitter:card" content="summary_large_image" />
     {/* Preload only the two faces that paint first -- body regular and the
         display weight used by every heading. The other weights, and the italic

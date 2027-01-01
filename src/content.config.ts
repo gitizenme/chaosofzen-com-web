@@ -42,4 +42,17 @@ const shorts = defineCollection({
   }),
 });
 
-export const collections = { changelog, shorts };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    publishedAt: z.coerce.date(),
+    author: z.string(),
+    // A path under public/, 1200 by 630. Without one the post has the site's card.
+    ogImage: z.string().startsWith('/').optional(),
+    ogImageAlt: z.string().optional(),
+  }),
+});
+
+export const collections = { blog, changelog, shorts };

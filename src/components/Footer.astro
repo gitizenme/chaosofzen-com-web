@@ -23,10 +23,12 @@ const segment = Astro.url.pathname.split('/')[1] ?? '';
 // shipped and that the honest answer was probably to stop guessing. It has,
 // and it is: offer both rather than pick.
 const product = ISSUE_TRACKERS[segment];
+
+const year = new Date().getUTCFullYear();
 ---
 <footer class="mt-24 w-full border-t border-hairline">
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-2 px-6 py-8 text-sm text-ink-muted">
-    <p class="!mb-0">© 2026 Chaos of Zen</p>
+    <p class="!mb-0">© {year} Chaos of Zen</p>
     <div class="flex flex-wrap gap-x-6 gap-y-2">
       <a href="/eula" class="hover:text-ink">License</a>
       <a href="/privacy" class="hover:text-ink">Privacy</a>

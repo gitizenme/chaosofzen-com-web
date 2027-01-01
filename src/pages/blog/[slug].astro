@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { isoDay, readableDate } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  return (await getCollection('blog')).map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { title, description, publishedAt, author, ogImage, ogImageAlt } = Astro.props.post.data;
+const { Content } = await render(Astro.props.post);
+---
+<Base title={`${title} — Chaos of Zen`} {description} {ogImage} {ogImageAlt} ogType="article">
+  <article>
+    {/* Above the title, so that the opening paragraph follows it directly: global.css sets `h1 + p` larger. */}
+    <p class="text-sm text-ink-muted"><time datetime={isoDay(publishedAt)}>{readableDate(publishedAt)}</time> · {author}</p>
+    <h1>{title}</h1>
+    <Content />
+  </article>
+</Base>
