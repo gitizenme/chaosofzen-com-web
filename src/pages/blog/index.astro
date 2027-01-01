@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { isoDay, newestFirst, readableDate } from '../../lib/blog';
+
+const posts = newestFirst(await getCollection('blog'));
+---
+<Base title="Blog — Chaos of Zen" description="How the music, the pictures and the software at Chaos of Zen get made.">
+  <h1>Blog</h1>
+  {posts.map(({ id, data }) => (
+    <article class="mt-10">
+      <h2 class="!mb-1"><a href={`/blog/${id}`}>{data.title}</a></h2>
+      <p class="!mb-2 text-sm text-ink-muted"><time datetime={isoDay(data.publishedAt)}>{readableDate(data.publishedAt)}</time></p>
+      <p>{data.description}</p>
+    </article>
+  ))}
+</Base>

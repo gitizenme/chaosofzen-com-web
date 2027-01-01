@@ -4,7 +4,8 @@ import AxeBuilder from '@axe-core/playwright';
 const PAGES = ['/', '/seriatim', '/seriatim/download', '/seriatim/thanks',
                 '/seriatim/manual', '/seriatim/guide', '/seriatim/changelog',
                 '/ekphrasis', '/ekphrasis/download', '/ekphrasis/thanks',
-                '/ekphrasis/manual', '/ekphrasis/changelog',
+                '/ekphrasis/manual', '/ekphrasis/guide', '/ekphrasis/changelog',
+                '/blog', '/blog/planetary-rosettes',
                 '/eula', '/privacy'];
 
 for (const path of PAGES) {

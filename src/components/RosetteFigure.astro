@@ -1,0 +1,99 @@
+---
+// The paths of the planets, seen from anywhere between Earth and the Sun. A
+// still picture until src/lib/rosette/figure.ts can run. The first caption and
+// labels are written here, at build time, from the same steps the script uses.
+import { START, buttonLabel, caption } from '../lib/rosette/steps';
+
+const frame = 'aspect-square w-full overflow-hidden rounded-brand border border-hairline md:aspect-[5/4]';
+const button = 'min-h-11 cursor-pointer rounded-brand border px-4 py-2 font-semibold';
+---
+<figure data-rosette data-testid="rosette" data-shown={START.join(' ')} data-viewpoint="1.00">
+  <img
+    data-part="still"
+    src="/media/planetary-rosettes/figure.webp"
+    alt="Ten bodies seen from Earth. Venus draws a five-petaled rosette near the center, inside the looping paths of Mars, Jupiter and the outer planets."
+    class={`${frame} object-cover`}
+  />
+  <div data-part="stage" hidden class={`${frame} cursor-ew-resize touch-pan-y touch-pinch-zoom select-none`}>
+    <canvas
+      data-part="canvas"
+      role="img"
+      aria-label="Paths of the planets, seen from a point between the Sun and Earth"
+      class="block h-full w-full bg-[#020308]"></canvas>
+  </div>
+  <div data-part="controls" data-waiting>
+    <div class="flex flex-wrap items-center gap-2.5 pt-4">
+      <p data-part="caption" aria-live="polite" class="!mb-0 flex max-w-none min-h-12 flex-[1_1_16rem] items-center leading-snug">{caption(START)}</p>
+      <button data-part="next" type="button" class={`${button} border-accent bg-accent text-on-accent hover:brightness-95`}>{buttonLabel(START)}</button>
+      <button data-part="all" type="button" class={`${button} border-ink-muted text-ink hover:bg-canvas-raised`}>Show all</button>
+    </div>
+    <div class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 py-2 text-sm md:gap-4">
+      <span>From Earth</span>
+      {/* autocomplete: Firefox would put the slider back after a reload, and the picture would not follow. */}
+      <input data-part="slider" type="range" min="0" max="1" step="0.01" value="0" autocomplete="off" aria-label="Viewpoint, from Earth to the Sun" />
+      <span>From the Sun</span>
+    </div>
+  </div>
+  <figcaption data-part="note" data-waiting class="!mt-0">
+    Drag the picture or the slider to move from Earth to the Sun. Loop counts are rounded, as in the music.
+  </figcaption>
+</figure>
+
+<script>
+  import { startFigure } from '../lib/rosette/figure';
+  document.querySelectorAll<HTMLElement>('[data-rosette]').forEach(startFigure);
+</script>
+
+<style>
+  /* Holds the room of the controls until they work, so that the page does not
+     jump, but not in a browser without scripts, where they never will. */
+  [data-waiting] { visibility: hidden; }
+  @media (scripting: none) {
+    [data-waiting] { display: none; }
+  }
+
+  /* Drawn by hand, because browsers draw the track of a range white. The teal
+     is the light mode's accent in both modes: the track has to stand out from
+     the page, and the bright one would compete with the picture. */
+  input {
+    --track: #17786e;
+    appearance: none;
+    width: 100%;
+    height: 2.75rem;
+    background: transparent;
+    cursor: ew-resize;
+  }
+  input::-webkit-slider-runnable-track {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--track);
+  }
+  input::-moz-range-track {
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--track);
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: -0.4375rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+  input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+  /* Forced colors take the fills away and keep the borders. */
+  @media (forced-colors: active) {
+    input::-webkit-slider-runnable-track { border: 1px solid; }
+    input::-moz-range-track { border: 1px solid; }
+  }
+</style>

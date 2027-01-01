@@ -43,7 +43,7 @@ test('the footer issue tracker follows the product path', async ({ page }) => {
 // precisely so that changing it would be a deliberate edit rather than a side
 // effect. This is that edit.
 test('a non-product page offers both trackers rather than guessing', async ({ page }) => {
-  for (const path of ['/', '/eula', '/privacy']) {
+  for (const path of ['/', '/blog', '/eula', '/privacy']) {
     await page.goto(path);
     const footer = page.locator('footer');
 

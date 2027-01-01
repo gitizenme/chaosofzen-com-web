@@ -24,14 +24,16 @@ test('the legal pages are reachable and not placeholders', async ({ page }) => {
 // homepage card is the only one from the landing page. Both are one deleted
 // line away from a site that builds, type-checks and tests clean while the
 // second product is unreachable by anything but a typed url.
-test('the nav offers both products on every page', async ({ page }) => {
-  for (const path of ['/', '/seriatim/download', '/ekphrasis/manual', '/eula']) {
+test('the nav offers both products and the blog on every page', async ({ page }) => {
+  for (const path of ['/', '/seriatim/download', '/ekphrasis/manual', '/eula', '/blog']) {
     await page.goto(path);
     const nav = page.locator('nav');
     await expect(nav.getByRole('link', { name: 'Seriatim', exact: true }), path)
       .toHaveAttribute('href', '/seriatim');
     await expect(nav.getByRole('link', { name: 'Ekphrasis', exact: true }), path)
       .toHaveAttribute('href', '/ekphrasis');
+    await expect(nav.getByRole('link', { name: 'Blog', exact: true }), path)
+      .toHaveAttribute('href', '/blog');
   }
 });
 

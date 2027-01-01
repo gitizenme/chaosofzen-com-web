@@ -1,0 +1,108 @@
+---
+title: "Planetary Rosettes"
+description: "How the motion of the planets became an ambient techno set with live visuals, with an interactive picture of the paths they draw."
+publishedAt: 2027-01-01
+author: "Joe, Chaos of Zen"
+ogImage: "/og/planetary-rosettes.jpg"
+ogImageAlt: "The paths of the planets seen from Earth, drawn as threads of light that fold into loops."
+---
+
+import RosetteFigure from '../../components/RosetteFigure.astro';
+
+I read a post online about the orbits of the planets and the paths they follow. I can't link to it, because I don't have the address. I just read it and then started using Claude, an AI assistant.
+
+I thought of a visualization first, and then of _The Planets_ by Holst.
+
+There was another reason too. I build [Vibrai](https://vibrai.io), a tool for making music in the program Ableton Live, and I had been looking for a project to show what it can do with generative AI. I wanted that project to be a new composition, with visuals, both based on the motion of the planets. The result is Planetary Rosettes, an ambient techno set for playing live.
+
+## Where I'm coming from
+
+I have a background in astronomical observation, scheduling and data collection, and I worked as a computer scientist on NASA's Spitzer Space Telescope. I also led the Reno, Nevada site of NASA's Space Apps Challenge. The idea for this piece came from the post I read, though.
+
+## See it from Earth
+
+The picture below starts with Earth alone. Add the others one at a time, and give Venus a moment to draw its whole path. Then drag from Earth toward the Sun.
+
+<RosetteFigure />
+
+From the Sun, every path is close to a circle. From Earth, the same planets draw loops. The only thing the slider changes is where you're watching from. Directions are true in this picture, but distances are squeezed so that everything fits. The set itself goes on to eight more places, which I'll come to below.
+
+The loops appear because Earth is moving too. Venus is closer to the Sun and goes around faster, so it regularly catches up with us and passes. Around the time it passes, it's near us and seems to stop, go backward for a while, stop again and carry on. That turn is one loop. With Mars and the planets beyond it, Earth is the faster one, and the loop comes when we pass them.
+
+You can count the loops with a subtraction. In about eight years, Earth goes around the Sun eight times and Venus about 13 times. Venus has gained five laps on us, so it has passed us five times, and its path has five loops.
+
+## A year is a bar
+
+Earth is home, so I felt it should set the length of a bar to a year in the life. A bar here is four beats, so at 125 beats per minute an Earth year lasts just under two seconds. Jupiter takes about 12 years to go around the Sun, so it needs 12 bars, or 23 seconds. Neptune takes about 165 years, rounded here to 164 bars, which is more than five minutes of music.
+
+I chose ambient techno because it provides for both a driving beat and ambient soundscapes, and the set uses the two ends of that range. In the scene, or section, called Neptune, there is no kick and no bass, only the Moon ticking like a hi-hat under the planets. In the one called Alignment, every planet but Earth plays over the busiest drums in the set.
+
+A planet always joins at its true position instead of restarting. If I take Saturn out for a minute, it keeps moving silently, and the line it draws on screen fades to a trace. When I bring it back, it's where it would have been anyway.
+
+Some things are not true to the sky. Apart from Earth's, each planet's period is adjusted, by 1.52% at most, so that its orbits fit a whole number of bars. In most scenes, the notes move to the nearest sixteenth note, to sit with the drums. And the planets start in a perfect line, which is a musical starting point and doesn't match a real date.
+
+## A scene for every body
+
+The set opens with the view from the Sun and then moves to Earth. From there it goes on to the Moon and the seven other planets, one scene each, and comes back to Earth for Alignment. Each move is meant to convey a change in perspective mathematically, visually and musically.
+
+For the math, take each planet's position, subtract the position of the place you're watching from, and you have the new view.
+
+On screen, that change is a slow slide over 16 bars, about 31 seconds. On the way to Earth, the near circles turn into looping, flower-like patterns called rosettes, which give the piece its name. I wanted the paths to look like a long exposure, as threads of light, with ripples spreading behind them. Each note from Venus, Mars or Jupiter sends out a ring in that planet's color.
+
+<figure>
+  <img src="/media/planetary-rosettes/shift.webp" width="1600" height="900" loading="lazy" alt="Threads of light on black. The inner planets' paths have begun to cross and wobble, and wide rings in orange and blue spread behind them." />
+  <figcaption>Partway from the Sun to Earth.</figcaption>
+</figure>
+
+In the music, the change is in what counts as a note:
+
+- **From the Sun,** a planet plays each time it comes back around to its starting direction. Venus plays 13 notes in eight bars, and a soft kick marks each Earth year.
+- **From anywhere else,** a planet plays when it and the body you're on line up on the same side of the Sun. From Earth, Venus has five of these moments in eight bars, one for each loop you can see. Each is a short phrase of three notes: one where Venus seems to stop, one at the line-up and one where it seems to stop again.
+
+The pitch comes from the orbits too. The set uses a seven-note scale called C Dorian. At each line-up, how far the body you're on has traveled around the Sun picks a note from that scale. Seen from Earth, the five line-up notes for Venus are C, G, D, B-flat and F.
+
+In the scene called Venus, you're on Venus instead. This time it's Earth that draws the five loops, and its five line-up notes are the same: C, G, D, B-flat and F. The two planets share one melody, and which of them plays it depends on where you are.
+
+<figure>
+  <img src="/media/planetary-rosettes/venus.webp" width="1600" height="900" loading="lazy" alt="Pale blue threads looping many times around Venus at the center, inside the orange path of Mars, which has loops of its own. Wide orange rings spread behind them." />
+  <figcaption>The view from Venus. Earth's five loops are in there, among the smaller ones of Mercury.</figcaption>
+</figure>
+
+The farther out you go, the slower the harmony gets. From Earth, the line-ups can move one step along the scale in less than a third of a second. From Saturn, a step takes about eight seconds, and from Neptune about 45.
+
+<figure>
+  <img src="/media/planetary-rosettes/saturn.webp" width="1600" height="900" loading="lazy" alt="A wide arc of overlapping coils in pale orange and blue, fading at its older end, with a few bright planets where the newest coils are being drawn." />
+  <figcaption>The view from Saturn.</figcaption>
+</figure>
+
+In all of these scenes, the planet or moon you're on is silent. It's the place you listen from.
+
+## Playing it
+
+I wanted to play the planets like a mixer: bring worlds in and out, and shape the sound of each one. The set is laid out for Push 3, Ableton's hardware controller. The eight planets fill the first page, each with its own volume and eight knobs for its sound. The Sun, the beat and the view are on the second.
+
+The scenes at the Moon and the seven other planets each start with a few planets, and the rest are there to launch by hand. Uranus and Neptune needed more company than they had at first. Out there, the giant planets can be silent for minutes, so after hearing a sketch I added Venus to one and Earth to the other.
+
+The set can also play itself. Each scene lasts 120 bars, just under four minutes, which is how long Venus, Mars and Jupiter need to get back to their starting line together with Earth. Then the next one begins. The last one, Alignment, plays until I stop it. If I launch a scene by hand, the set carries on from there.
+
+I've played it by hand through all 12 scenes, though not yet for an audience.
+
+## Beside Holst
+
+Holst wrote _The Planets_ in the 1910s, with [seven movements](https://bso.org/works/the-planets): Mars, Venus, Mercury, Jupiter, Saturn, Uranus and Neptune. Earth doesn't have one. [The usual explanation](https://www.classicfm.com/composers/holst/why-no-earth-planets-suite/) is astrology, which reads the planets from Earth. Earth was already the place you look from.
+
+My piece gives each of those seven a scene as well, but in the scene named after a planet, that planet doesn't play. You're on it, listening to the others. Earth is the one that gets more than a single scene. It's the first place where the loops appear, and its year is the bar that every other planet is measured against.
+
+The planets also share one space here. They can all sound together, or drop away until one is left. I thought of his piece early on, but none of his music is in mine.
+
+## Made with Claude and Vibrai
+
+I brought the idea and made the creative choices: the genre, the bar as a year, the change of view, the whole cast from the Sun to Neptune, the mixer, the long exposure, the rule about staying in step and the music following whichever body is at the center. Claude worked out the math and wrote the code, including the visuals.
+
+Vibrai built the first version of the set in Ableton Live, with its tracks, 8 scenes and 89 clips, which are blocks of music that can loop. The version I play now grew out of a copy of that one. Its 289 clips were written into the file by scripts that Claude made for this project. Once the set was finished, Vibrai read its scenes, clips and notes back out of Live and saved them as a plain text file.
+
+There's more about that side of it in [Making Planetary Rosettes with Claude and Vibrai](https://vibrai.io/blog/making-planetary-rosettes).
+
+## Try it
+
+If you only have a minute, go back up to the picture, add all the planets if you haven't yet, and drag slowly from Earth to the Sun.

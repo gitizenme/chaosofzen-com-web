@@ -1,12 +1,13 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://chaosofzen.com',
-  integrations: [sitemap()],
+  integrations: [mdx(), sitemap()],
 
   // Fonts are downloaded at build time and served from this origin. That is not
   // only a performance choice: /privacy says this site "sets no cookies and
